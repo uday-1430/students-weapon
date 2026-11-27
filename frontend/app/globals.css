@@ -1,0 +1,294 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #131314;
+  --bg-sidebar: #1e1f20;
+  --bg-card: #1e1f20;
+  --bg-elevated: #282a2c;
+  --bg-active-pill: #333537;
+  --border-subtle: #333537;
+  --text-primary: #e3e3e3;
+  --text-secondary: #9aa0a6;
+  --accent-blue: #8ab4f8;
+  --accent-blue-bg: #174ea6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Geist", "Google Sans", Arial, Helvetica, sans-serif;
+}
+
+.gemini-shell {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+.gemini-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px 12px;
+  transition: width 0.2s ease;
+}
+
+.gemini-sidebar.collapsed {
+  width: 72px;
+  padding: 14px 10px;
+}
+
+.gemini-topbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px 14px;
+}
+
+.gemini-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 500;
+  color: #f1f3f4;
+  letter-spacing: -0.01em;
+}
+
+.gemini-star {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: conic-gradient(from 45deg, #4285f4, #9b72cb, #d96570, #f2a60c, #4285f4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.gemini-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.gemini-icon-btn:hover {
+  background-color: var(--bg-active-pill);
+}
+
+.gemini-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gemini-nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.gemini-nav-item:hover {
+  background-color: var(--bg-elevated);
+}
+
+.gemini-nav-item.active {
+  background-color: var(--bg-active-pill);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.gemini-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-canvas);
+}
+
+.gemini-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 28px;
+  border-bottom: 1px solid #242628;
+  background-color: rgba(19, 19, 20, 0.92);
+}
+
+.gemini-content {
+  flex: 1;
+  padding: 28px;
+  overflow-y: auto;
+}
+
+.gemini-container {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.gemini-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.gemini-upload-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  border: 1px dashed #4a4d51;
+  border-radius: 20px;
+  background-color: #17181a;
+  cursor: pointer;
+  text-align: center;
+}
+
+.gemini-upload-box:hover {
+  border-color: var(--accent-blue);
+  background-color: #1c1f24;
+}
+
+.gemini-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.gemini-chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #3c4043;
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.gemini-chip:hover {
+  background-color: #3c4043;
+}
+
+.gemini-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  background-color: var(--accent-blue);
+  color: #0b192c;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gemini-btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.gemini-input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid #3c4043;
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+}
+
+.gemini-input:focus {
+  border-color: var(--accent-blue);
+}
+
+.gemini-chat-box {
+  min-height: 240px;
+  max-height: 380px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 20px;
+  background-color: #17181a;
+  border: 1px solid #2b2d30;
+}
+
+.gemini-bubble-user {
+  align-self: flex-end;
+  max-width: 82%;
+  padding: 12px 16px;
+  border-radius: 20px 20px 6px 20px;
+  background-color: #2b3a55;
+  color: #eef4ff;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.gemini-bubble-ai {
+  align-self: flex-start;
+  max-width: 85%;
+  padding: 12px 16px;
+  border-radius: 20px 20px 20px 6px;
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.gemini-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.gemini-subcard {
+  padding: 16px;
+  border-radius: 18px;
+  background-color: #17181a;
+  border: 1px solid #2e3033;
+}
